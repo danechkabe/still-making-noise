@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Making Noise — українська культура сьогодні з перших уст</title>
+<meta name="description" content="Музика, стендап і дизайн. Зустріч із митцями, які зараз живуть і працюють в Україні. Приймаюча сторона: Goethe-Institut.">
+<meta property="og:title" content="Still Making Noise">
+<meta property="og:description" content="Українська культура сьогодні з перших уст. Музика, стендап і дизайн.">
+<style>
+  :root{
+    --blue:#1a45d4; --blue-d:#1236a8; --ink:#121826; --muted:#4b5563;
+    --paper:#f4f3ee; --line:#dcdad2; --white:#fff; --zgraya:#f2c200;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--blue)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(26,69,212,.96);backdrop-filter:blur(8px);color:#fff}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+  nav .brand{font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+  nav .links{display:flex;gap:18px;font-size:14px}
+  nav .links a{text-decoration:none;opacity:.85}
+  nav .links a:hover{opacity:1}
+  nav .cta-s{background:#fff;color:var(--blue);padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+  @media(max-width:760px){nav .links{display:none}}
+
+  /* hero */
+  .hero{background:var(--blue);color:#fff;padding:64px 0 72px}
+  .hero .top{font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  .hero h1{font-size:clamp(56px,13vw,140px);line-height:.92;margin:22px 0 26px;font-weight:900;letter-spacing:-.02em}
+  .hero .sub{font-size:clamp(22px,4vw,34px);line-height:1.2;margin:0 0 18px;max-width:640px}
+  .hero p{font-size:18px;max-width:620px;opacity:.95;margin:0 0 30px}
+  .hero .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .btn-white{background:#fff;color:var(--blue)}
+  .btn-ghost{border:2px solid rgba(255,255,255,.6);color:#fff}
+  .hero .anniv{margin-top:34px;font-size:14px;opacity:.8}
+  .host-badge{display:inline-flex;align-items:center;gap:12px;background:#fff;color:var(--ink);border-radius:14px;padding:10px 16px;margin-top:28px}
+  .host-badge small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .host-badge img{height:34px;display:block}
+
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:12px 0 26px;letter-spacing:-.01em}
+  .lead{font-size:20px;max-width:780px}
+
+  /* speakers */
+  .speakers{display:grid;gap:28px}
+  .sp{display:grid;grid-template-columns:300px 1fr;gap:32px;background:#fff;border-radius:22px;padding:26px;align-items:start}
+  @media(max-width:760px){.sp{grid-template-columns:1fr;padding:18px}}
+  .photo{aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:repeating-linear-gradient(135deg,#e9e8e1 0 12px,#e2e0d7 12px 24px);display:flex;align-items:center;justify-content:center;color:#8a8a80;font-size:14px;text-align:center;position:relative}
+  .photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .sp .role{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .sp h3{font-size:clamp(30px,5vw,42px);margin:6px 0 6px;line-height:1.05}
+  .sp .tag{color:var(--muted);margin:0 0 18px}
+  .sp .talk{font-size:24px;font-weight:800;color:var(--blue);line-height:1.15;margin:18px 0 8px}
+  .sp .fmt{font-size:14px;color:var(--muted);margin-top:10px}
+  .sp .ig{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700;text-decoration:none}
+
+  /* what you'll see */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr}}
+  .card{background:#fff;border-radius:18px;padding:22px}
+  .card b{display:block;font-size:20px;margin-bottom:6px;color:var(--blue)}
+
+  /* ticket */
+  .ticket{background:var(--ink);color:#fff;border-bottom:none}
+  .ticket .box{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+  @media(max-width:760px){.ticket .box{grid-template-columns:1fr}}
+  .ticket .eyebrow{color:var(--zgraya)}
+  .ticket h2{color:#fff}
+  .ticket p{font-size:18px;opacity:.9}
+  .ticket ol{padding-left:20px;font-size:17px;opacity:.95}
+  .ticket ol li{margin:6px 0}
+  .tcard{background:var(--zgraya);color:var(--ink);border-radius:22px;padding:28px;position:relative}
+  .tcard:before,.tcard:after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:var(--ink);top:50%;transform:translateY(-50%)}
+  .tcard:before{left:-13px}.tcard:after{right:-13px}
+  .tcard .price{font-size:44px;font-weight:900;line-height:1}
+  .tcard .for{margin:8px 0 22px;font-size:16px}
+  .btn-dark{background:var(--ink);color:#fff;width:100%;justify-content:center}
+
+  /* host */
+  .host{background:#fff}
+  .host .row{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+  .host .logo-slot{min-width:260px;min-height:110px;display:flex;align-items:center;justify-content:center;border:2px dashed var(--line);border-radius:18px;padding:18px}
+  .host .logo-slot img{max-height:90px;max-width:300px}
+  .host .logo-slot .fallback{font-weight:800;font-size:26px;letter-spacing:.01em}
+  .host .logo-slot .fallback span{color:#a0c814}
+
+  /* organizer */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+  @media(max-width:600px){.stats{grid-template-columns:1fr}}
+  .stat b{display:block;font-size:clamp(36px,6vw,52px);color:var(--blue);line-height:1}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+
+  footer{background:var(--blue);color:#fff;padding:56px 0}
+  footer h2{color:#fff}
+  footer a{color:#fff}
+  footer .contacts{display:flex;flex-wrap:wrap;gap:22px;font-size:18px;margin-top:10px}
+  footer .fine{margin-top:36px;font-size:13px;opacity:.75}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">STILL MAKING NOISE</a>
+    <div class="links">
+      <a href="#about">Про подію</a>
+      <a href="#artists">Митці</a>
+      <a href="#host">Goethe-Institut</a>
+      <a href="#org">Організатор</a>
+    </div>
+    <a class="cta-s" href="#ticket">Квиток</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="top">Музика · Стендап · Дизайн</div>
+    <h1>STILL<br>MAKING NOISE</h1>
+    <p class="sub">Українська культура сьогодні з перших уст</p>
+    <p>Музика, стендап і дизайн. Зустріч із митцями, які зараз живуть і працюють в Україні.</p>
+    <div class="btns">
+      <a class="btn btn-white" href="#ticket">Квиток за донат →</a>
+      <a class="btn btn-ghost" href="#artists">Хто виступає</a>
+    </div>
+    <div class="host-badge">
+      <div><small>Приймаюча сторона</small>
+        <img src="goethe-logo.png" alt="Goethe-Institut" onerror="this.replaceWith(Object.assign(document.createElement('strong'),{textContent:'Goethe-Institut'}))">
+      </div>
+    </div>
+    <div class="anniv">До п'ятої річниці повномасштабного вторгнення Росії в Україну · 25 січня — 5 лютого 2027</div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">Ідея події</div>
+    <h2>Культура України<br>очима її авторів</h2>
+    <p class="lead">Троє митців, які зараз живуть і працюють в Україні, говорять про зміни в музиці, гуморі та дизайні під час війни. Вони представляють власні роботи й пояснюють досвід, що стоїть за ними.</p>
+    <div class="grid3">
+      <div class="card"><b>Авторські презентації</b>Кожен митець показує власні роботи й розповідає, як вони з'явилися.</div>
+      <div class="card"><b>Музика, стендап, дизайн</b>Приклади дизайнерських робіт, фрагменти музики та стендапу.</div>
+      <div class="card"><b>Розмова з гостями</b>Після виступів можна поставити запитання й долучитися до розмови.</div>
+    </div>
+  </div>
+</section>
+
+<section id="artists">
+  <div class="wrap">
+    <div class="eyebrow">Учасники</div>
+    <h2>Троє митців з України</h2>
+    <div class="speakers">
+
+      <article class="sp">
+        <div class="photo"><img src="photos/avekucher.jpg" alt="AVEKUCHER" onerror="this.remove()">Фото<br>AVEKUCHER</div>
+        <div>
+          <div class="role">01 / Музика</div>
+          <h3>AVEKUCHER</h3>
+          <p class="tag">Репер, резидент лейблу ENKO та дизайнер одягу. Родом із Бердичева. Директор фешн-ресейл магазину «Бріджі».</p>
+          <p>Організатор київського реп-фестивалю Vulyk. Сім років працює в культурі, поєднуючи музику, події та дизайн одягу. Виступав до повномасштабного вторгнення й продовжує виступати та створювати мистецтво зараз.</p>
+          <div class="talk">Культурний кенсел під час війни</div>
+          <p>Як змінюються очікування від артистів, сприйняття їхніх слів і взаємини з аудиторією. Особистий досвід музиканта й організатора як основа розмови про культуру під час війни.</p>
+          <div class="fmt">Авторська презентація, розповідь і музичні фрагменти</div>
+          <a class="ig" href="https://instagram.com/avekucher" target="_blank" rel="noopener">@avekucher</a>
+        </div>
+      </article>
+
+      <article class="sp">
+        <div class="photo"><img src="photos/nazar-dashko.jpg" alt="Назар Дашко" onerror="this.remove()">Фото<br>Назара Дашка</div>
+        <div>
+          <div class="role">02 / Дизайн</div>
+          <h3>Назар Дашко</h3>
+          <p class="tag">Дизайнер і артдиректор. З Києва. FRACTAL / Tonti Laguna Group / продакшн LOCATION.</p>
+          <p>Почав професійний шлях із початком повномасштабної війни та виріс до артдиректора. Працює з різними напрямами дизайну й соціальними проєктами. Був головним дизайнером київського музичного проєкту «В гості».</p>
+          <div class="talk">Хронологія візуалізації війни</div>
+          <p>Як змінювалися візуальна мова війни, сприйняття образів і межі доречності дизайнерських рішень. Розбір конкретних робіт і того, як дизайнери говорять із суспільством у різні періоди війни.</p>
+          <div class="fmt">Візуальна презентація та розбір дизайнерських робіт</div>
+          <a class="ig" href="https://instagram.com/nazardashko.design" target="_blank" rel="noopener">@nazardashko.design</a>
+        </div>
+      </article>
+
+      <article class="sp">
+        <div class="photo"><img src="photos/stas-muzhailo.jpg" alt="Стас Мужайло" onerror="this.remove()">Фото<br>Стаса Мужайла</div>
+        <div>
+          <div class="role">03 / Стендап</div>
+          <h3>Стас Мужайло</h3>
+          <p class="tag">Стендап-комік із юридичною освітою. Родом з Одеси.</p>
+          <p>Виступав у Києві, Львові та Одесі, зокрема на майданчиках «Бродячий стендап», «Підпільний стендап» і Comedy Room. Досліджує гумор через сценічну практику та власний досвід роботи з аудиторією.</p>
+          <div class="talk">Про що вже не можна жартувати в Україні</div>
+          <p>Як війна змінила реакції аудиторії, чутливі теми та відповідальність коміка. Про межі доречності жартів і те, як змінюються рішення автора щодо матеріалу для сцени.</p>
+          <div class="fmt">Фрагменти стендапу, авторська розповідь і дискусія</div>
+          <a class="ig" href="https://instagram.com/stas.muzhailo" target="_blank" rel="noopener">@stas.muzhailo</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="ticket" id="ticket">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <div class="eyebrow">Квиток</div>
+        <h2>Вхід — за вільний донат</h2>
+        <p>Ціну квитка обираєте ви. Усі кошти йдуть волонтерській організації «Зграя», яка з 2013 року допомагає військовим, шпиталям, цивільним і тваринам.</p>
+        <ol>
+          <li>Задонатьте будь-яку суму «Зграї» за кнопкою.</li>
+          <li>Збережіть скриншот або квитанцію.</li>
+          <li>Покажіть її на вході — це і є ваш квиток.</li>
+        </ol>
+      </div>
+      <div class="tcard">
+        <div class="eyebrow" style="color:var(--ink);opacity:.7">Still Making Noise</div>
+        <div class="price">Free donation</div>
+        <div class="for">на підтримку волонтерів «Зграя»</div>
+        <a class="btn btn-dark" href="https://zgraya-help.com/en/home/" target="_blank" rel="noopener">Купити квиток · задонатити →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="host" id="host">
+  <div class="wrap">
+    <div class="eyebrow">Приймаюча сторона</div>
+    <h2>Goethe-Institut</h2>
+    <div class="row">
+      <div class="logo-slot">
+        <img src="goethe-logo.png" alt="Goethe-Institut" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'fallback',textContent:'Goethe-Institut'}))">
+      </div>
+      <p class="lead" style="flex:1;min-width:260px;margin:0">Подія відбувається за підтримки та на запрошення Goethe-Institut. Основна мова — українська; для іноземних гостей можливий англомовний формат або переклад.</p>
+    </div>
+  </div>
+</section>
+
+<section id="org">
+  <div class="wrap">
+    <div class="eyebrow">Організатор і координатор</div>
+    <h2>Даніїл Білий</h2>
+    <p class="lead">Організатор культурних подій із 2017 року. Засновник «В гості».</p>
+    <div class="eyebrow" style="margin-top:28px">Фестиваль «В гості» / Київ, 2023</div>
+    <div class="stats">
+      <div class="stat"><b>1500+</b>відвідувачів</div>
+      <div class="stat"><b>93</b>артисти за сезон</div>
+      <div class="stat"><b>150 000 ₴</b>зібрано на ЗСУ</div>
+    </div>
+    <div class="two">
+      <div><div class="eyebrow">Культурні проєкти</div><p>Музичні події «Тихенько» та «Демка». Актор імпровізації з 2021 року. Співорганізатор і консультант подій. Особисто співпрацював з усіма трьома митцями проєкту.</p></div>
+      <div><div class="eyebrow">Волонтерство та відзнаки</div><p>«Волонтер року», Hillel CASE (2018). «Заслужений волонтер», БО «Зграя» (2024). Резидент і волонтер Moishe House.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>До зустрічі!</h2>
+    <div class="contacts">
+      <a href="https://instagram.com/danechkabelyi" target="_blank" rel="noopener">@danechkabelyi</a>
+      <a href="https://instagram.com/_v_gosti" target="_blank" rel="noopener">@_v_gosti</a>
+      <a href="mailto:danechkabelyi@gmail.com">danechkabelyi@gmail.com</a>
+    </div>
+    <div class="fine">Still Making Noise · 2027 · Україна / Лісабон</div>
+  </div>
+</footer>
+
+</body>
+</html>
